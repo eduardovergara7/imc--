@@ -39,7 +39,6 @@ export default function App() {
     setDogs((prev) => prev.filter((dog) => dog.id !== id));
   };
 
-  // Filtrado por nombre o raza
   const filteredDogs = useMemo(() => {
     const termino = searchTerm.trim().toLowerCase();
     if (!termino) return dogs;
@@ -50,7 +49,6 @@ export default function App() {
     );
   }, [dogs, searchTerm]);
 
-  // Vuelve a la página 1 cada vez que cambia la búsqueda
   useEffect(() => {
     setCurrentPage(1);
   }, [searchTerm]);
